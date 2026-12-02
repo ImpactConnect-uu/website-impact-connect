@@ -1716,6 +1716,25 @@ body::before {
 .quote-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 34px; }
 .quote-grid blockquote { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.45; }
 .quote-grid .quote-by { margin-top: 20px; }
+
+/* Vanaf vier recensies schuiven ze langs; zie recensieCarrousel() in
+   script.js. Je ziet er drie, en om de paar tellen komt er rechts eentje
+   bij. De hoogte van de rij zet het script op het langste kaartje, zodat de
+   sectie niet op en neer springt. */
+.quote-rij { overflow: hidden; }
+.quote-spoor { display: flex; gap: 34px; will-change: transform; }
+.quote-spoor .quote-kaart { flex: 0 0 calc((100% - 68px) / 3); }
+.quote-spoor blockquote { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.45; }
+.quote-spoor .quote-by { margin-top: 20px; }
+@media (max-width: 900px) {
+  /* Twee naast elkaar, en op een telefoon eentje: drie kolommen tekst van
+     200 pixels breed leest niet. */
+  .quote-spoor .quote-kaart { flex: 0 0 calc((100% - 34px) / 2); }
+}
+@media (max-width: 620px) {
+  .quote-spoor { gap: 24px; }
+  .quote-spoor .quote-kaart { flex: 0 0 100%; }
+}
 @media (max-width: 700px) {
   .quote-section { padding: 60px 5vw; }
   .quote-mark { font-size: 300px; top: -8%; }

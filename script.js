@@ -1595,11 +1595,10 @@ function initReviews() {
     vak.innerHTML =
       `<blockquote class="reveal${klasse}">${metAccent(r)}</blockquote>
        <div class="reveal" data-delay="120">${onder(r)}</div>`;
-  } else {
+  } else if (lijst.length <= 3) {
     vak.innerHTML =
       `<div class="quote-grid">` +
       lijst
-        .slice(0, 3)
         .map(
           (r, i) =>
             `<div class="quote-kaart reveal" data-delay="${i * 110}">
@@ -1609,12 +1608,104 @@ function initReviews() {
         )
         .join("") +
       `</div>`;
+  } else {
+    // Meer dan drie: ze schuiven langs, zie recensieCarrousel().
+    vak.innerHTML =
+      `<div class="quote-rij reveal"><div class="quote-spoor">` +
+      // Twee keer dezelfde lijst, zodat het rondje naadloos doorloopt.
+      lijst.concat(lijst)
+        .map((r) => `<div class="quote-kaart"><blockquote>${metAccent(r)}</blockquote>${onder(r)}</div>`)
+        .join("") +
+      `</div></div>`;
   }
 
   sectie.hidden = false;
   initReveal(sectie);
+  if (lijst.length > 3) recensieCarrousel(vak, lijst.length);
   heroCitaat(lijst[0]);
   }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   DE RECENSIES LATEN LANGSKOMEN
+
+   Vanaf vier recensies passen ze niet meer naast elkaar. Ze staan dan in
+   één rij die om de paar tellen een kaartje opschuift: je ziet er drie,
+   en rechts komt er telkens eentje bij.
+
+   Waarom stapsgewijs en niet doorlopend zoals de logoband? Omdat je een
+   recensie moet kúnnen lezen. Tekst die onder je ogen wegglijdt lees je
+   niet uit. Tussen de stappen staat alles dus stil.
+
+   Het schuift niet als je er met je muis op staat, niet als de pagina op
+   de achtergrond staat, en niet bij iemand die in zijn systeem heeft
+   aangegeven dat hij geen bewegende beelden wil.
+   ═══════════════════════════════════════════════════════════════════ */
+const RECENSIE_WACHT = 6500;      // zo lang blijft een set staan
+
+function recensieCarrousel(vak, aantal) {
+  const rij = $(".quote-rij", vak);
+  const spoor = $(".quote-spoor", vak);
+  if (!rij || !spoor) return;
+
+  const kaarten = $$(".quote-kaart", spoor);
+  let plek = 0, stil = false, klok = null;
+
+  // De rij even hoog maken als het langste kaartje, anders springt de hele
+  // sectie op en neer zodra er een lange recensie in beeld komt.
+  function zetHoogte() {
+    rij.style.height = "auto";
+    const hoogste = kaarten.reduce((h, k) => Math.max(h, k.offsetHeight), 0);
+    if (hoogste) rij.style.height = hoogste + "px";
+  }
+
+  /* De stap is precies de afstand tussen twee kaartjes. Die meten we tussen
+     de kaartjes zelf en niet als breedte plus tussenruimte: een kaartje is
+     een derde van de rij en dat is bijna nooit een rond getal. Afronden gaat
+     dan per stap een fractie mis, en na vijf stappen staat het eerste
+     kaartje twee pixels buiten beeld. */
+  function stapBreedte() {
+    if (kaarten.length < 2) return 0;
+    return kaarten[1].getBoundingClientRect().left - kaarten[0].getBoundingClientRect().left;
+  }
+
+  function schuif(metOvergang) {
+    spoor.style.transition = metOvergang ? "transform .8s cubic-bezier(.4,0,.2,1)" : "none";
+    spoor.style.transform = "translateX(" + -(plek * stapBreedte()) + "px)";
+  }
+
+  function volgende() {
+    plek += 1;
+    schuif(true);
+    // Aan het eind van de eerste helft springen we terug naar het begin.
+    // Dat valt niet op: de tweede helft is dezelfde lijst.
+    if (plek >= aantal) {
+      window.setTimeout(() => { plek = 0; schuif(false); }, 820);
+    }
+  }
+
+  function start() {
+    if (klok || stil) return;
+    klok = window.setInterval(() => { if (!document.hidden) volgende(); }, RECENSIE_WACHT);
+  }
+  function stop() {
+    if (klok) { window.clearInterval(klok); klok = null; }
+  }
+
+  zetHoogte();
+  window.addEventListener("resize", () => { zetHoogte(); schuif(false); });
+  // Een plaatje of lettertype dat later binnenkomt verandert de hoogte.
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(zetHoogte);
+
+  // Stilstaan zolang iemand leest.
+  rij.addEventListener("mouseenter", stop);
+  rij.addEventListener("mouseleave", start);
+  rij.addEventListener("focusin", stop);
+  rij.addEventListener("focusout", start);
+
+  const rustig = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (rustig && rustig.matches) { stil = true; return; }   // dan blijft het de eerste drie
+  start();
 }
 
 /* De goedgekeurde recensies uit de sheet, via ons eigen script. Lukt dat
