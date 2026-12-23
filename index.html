@@ -74,32 +74,37 @@
     </svg>
 
     <div class="hero-inner">
-      <h1>
-        <span class="line reveal" data-delay="60" data-t="home.hero1">Find your</span>
-        <span class="line reveal" data-delay="170" data-t="home.hero2"><span class="ital">impact</span> beside</span>
-        <span class="line reveal" data-delay="260" data-t="home.hero3">your studies.</span>
-      </h1>
+      <div class="hero-tekst">
+        <h1>
+          <span class="line" data-t="home.hero1">Find your</span>
+          <span class="line" data-t="home.hero2"><span class="ital">impact</span> beside</span>
+          <span class="line" data-t="home.hero3">your studies.</span>
+        </h1>
+        <p class="hero-lead" data-t="home.lead">
+          Impact Connect <b>helps Utrecht students find out what suits them by trying it.</b>
+          Paths are made by walking: take a first step with a programme, a student job,
+          volunteer work or a youth organisation, and discover what fits you and what doesn't.
+        </p>
+        <!-- Eén knop. "Explore everything" stond hier ook, maar wees naar de
+             internships terwijl "everything" iets anders belooft, en het
+             bladeren doe je toch al via de menubalk en de ingangen. -->
+        <div class="hero-actions">
+          <button class="btn-mag primary" data-open-form><span data-mark="currentColor" data-size="23"></span> <span data-t="nav.appointment">Plan an appointment</span></button>
+        </div>
+      </div>
 
-      <div class="hero-bottom">
-        <div class="reveal" data-delay="380">
-          <p class="hero-lead" data-t="home.lead">
-            Impact Connect <b>helps Utrecht students find out what suits them by trying it.</b>
-            Paths are made by walking: take a first step with a programme, a student job,
-            volunteer work or a youth organisation, and discover what fits you and what doesn't.
-          </p>
-        </div>
-        <div class="reveal" data-delay="480">
-          <!-- Eén knop. "Explore everything" stond hier ook, maar wees naar de
-               internships terwijl "everything" iets anders belooft, en het
-               bladeren doe je toch al via de menubalk en de vier ingangen. -->
-          <div class="hero-actions">
-            <button class="btn-mag primary" data-open-form><span data-mark="currentColor" data-size="23"></span> <span data-t="nav.appointment">Plan an appointment</span></button>
-          </div>
-          <!-- Wat een student ons terugschreef, meteen bij binnenkomst. Komt
-               uit REVIEWS in data.js (het veld `kort`); staat daar niets, dan
-               blijft dit weg. De hele recensie staat verderop op de pagina. -->
-          <figure class="hero-quote" id="hero-quote" hidden></figure>
-        </div>
+      <!-- Het gesprek is met ons, dus je ziet meteen met wie. Niets in
+           dit bovenste blok heeft "reveal": alles staat er direct. Op een telefoon komt
+           hij onder de knop, zodat die in beeld blijft. -->
+      <div class="hero-team">
+        <figure class="hero-foto">
+          <img src="assets/team/team-group.jpg" alt="The Impact Connect team" data-t-alt="ab.foto" width="1180" height="787" fetchpriority="high" />
+          <figcaption><span data-t="home.foto.tekst">Students, just like you. Plan an appointment and you sit down with one of us.</span> <a href="about.html" data-t="home.foto.link">Meet the team</a></figcaption>
+        </figure>
+        <!-- Wat een student ons terugschreef, meteen bij binnenkomst. Komt
+             uit REVIEWS in data.js (het veld `kort`); staat daar niets, dan
+             blijft dit weg. De hele recensie staat verderop op de pagina. -->
+        <figure class="hero-quote" id="hero-quote" hidden></figure>
       </div>
     </div>
 

@@ -61,51 +61,15 @@
 <main id="main" class="page">
   <div class="page-body narrow about">
     <h1 data-t="al.kop">Ask an alumni<span class="dot-clay">.</span></h1>
-    <p class="team-lead" style="max-width:640px" data-t="al.lead">
-      The quickest way to find out whether a field suits you is to talk to someone already in it.
-      Students who came through Impact Connect are now working in climate policy, consultancy,
-      research, water management and their own ventures, and they've agreed to be approached by the
-      students behind them. Pick who you'd like to speak to, tell us what you want to ask, and we
-      introduce the two of you by mail.
-    </p>
+    <!-- Kort met opzet: de lijst is waar iemand voor komt, dus die moet zonder
+         scrollen in beeld staan. Hoe het werkt staat onder de lijst. -->
+    <p class="team-lead alum-lead" data-t="al.lead">Not sure which master's to choose, curious what a job is really like, or wondering what you can do in sustainability? Alumni from many different fields are happy to answer your questions. Pick someone, and we introduce you by mail.</p>
 
-    <h2 data-t="al.routes.kop">Two ways to reach them<span class="dot-green">.</span></h2>
-    <div class="route-grid">
-      <div class="route-card">
-        <!-- Vraagteken. Het kaartje ernaast heeft een poppetje: dat leest als
-             "een persoon die je al kent" tegenover "iemand die je nog moet
-             vinden". De tegenstelling is juist weten wie je zoekt of dat nog
-             niet weten. (Hier stond eerst dat het sterretje op deze site voor
-             "plan een afspraak" staat; dat klopt niet meer, dat is nu de
-             brug uit het logo.) -->
-        <div class="badge clay" data-icon="HelpCircle" data-size="22"></div>
-        <div class="ttl" data-t="al.r2.kop">Not sure who you need yet</div>
-        <p data-t="al.r2.tekst">If the real question is "what should I even be doing?", start with us instead. Plan a short
-          appointment, we'll walk through what drives you, and we'll work out together who's worth
-          speaking to.</p>
-        <div class="route-meta" data-t="al.r2.meta">A 30-minute conversation with the team</div>
-        <button class="btn-mag primary" data-open-form><span data-mark="currentColor" data-size="22"></span> <span data-t="nav.appointment">Plan an appointment</span></button>
-      </div>
-      <div class="route-card">
-        <div class="badge clay" data-icon="UserCircle2" data-size="22"></div>
-        <div class="ttl" data-t="al.r1.kop">You know who you're after</div>
-        <p data-t="al.r1.tekst">Have a look at who's on the list, pick the person whose path lines up with yours, and
-          send them your question. We read it, decide who can help you best, and introduce the two
-          of you by mail.</p>
-        <div class="route-meta" data-t="al.r1.meta">Takes two minutes · we email you back as soon as we can</div>
-        <a class="btn-mag primary" href="#de-lijst"><span data-icon="UserCircle2" data-size="17"></span> <span data-t="al.r1.knop">See who's on the list</span></a>
-      </div>
-    </div>
-
-    <h2 id="de-lijst" style="margin-top:64px" data-t="al.lijst.kop">Who's on the list<span class="dot-clay">.</span></h2>
-    <p class="team-lead" data-t="al.lijst.lead">These are alumni who told us a student may approach them. You see what they do and what
-      they can help with. Their contact details stay with us until the two of you are actually
-      introduced, so nobody gets a mail out of the blue.</p>
     <!-- Filters en kaarten worden door script.js gevuld, uit de alumnisheet.
          Staat het loket nog niet aan, dan blijft dit blok leeg en valt de
          pagina terug op het formulier eronder; er staat dan dus geen kapotte
          lijst, alleen geen lijst. -->
-    <div class="alum-filters" data-alum-filters hidden></div>
+    <div class="alum-filters" id="de-lijst" data-alum-filters hidden></div>
     <div class="alum-grid" data-alum-lijst>
       <p class="alum-status" data-t="al.lijst.laden">Loading the list…</p>
     </div>

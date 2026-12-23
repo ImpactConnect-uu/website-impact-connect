@@ -2832,7 +2832,7 @@ const LOKET_ONDERWERPEN = [
 /* Even lang als de ondergrens in Loket.gs. Staat die daar hoger, dan zou
    een student hier op verzenden kunnen drukken en alsnog een foutmelding
    krijgen; dat is precies het moment waarop mensen afhaken. */
-const LOKET_MIN_TEKENS = 80;
+const LOKET_MIN_TEKENS = 30;
 
 let alumniLijst = null;
 let alumniFilter = "";

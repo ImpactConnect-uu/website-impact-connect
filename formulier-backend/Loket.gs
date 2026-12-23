@@ -500,7 +500,7 @@ function loketVerzoek(d) {
 
   if (!naam || !email) return antwoord({ ok: false, fout: 'Naam en e-mailadres zijn verplicht.' });
   if (!geldigMailadres(email)) return antwoord({ ok: false, fout: 'Dat e-mailadres klopt niet.' });
-  if (vraag.length < 80) return antwoord({ ok: false, fout: 'Schrijf iets meer over je vraag.' });
+  if (vraag.length < 30) return antwoord({ ok: false, fout: 'Schrijf iets meer over je vraag.' });
 
   const alle = leesAlumni();
   const gekozen = alle.filter(function (a) { return a.id === d.alumnus; })[0];
