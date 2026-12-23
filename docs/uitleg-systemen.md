@@ -104,9 +104,9 @@ Een student boekt zelf een gesprek, wij spreken hem, en daarna loopt de hele naz
 
 ### Wat de student doet
 
-1. Opent **Ask an alumni**. Daar staan twee routes: weet hij al wie hij zoekt, dan de lijst; weet hij dat niet, dan eerst een gesprek met ons.
+1. Opent **Ask an alumni**. Daar staat na een korte uitleg meteen de lijst, met knoppen om op vakgebied te filteren.
 2. Bekijkt de lijst. Hij ziet **geen namen**: alleen opleiding (bachelor en master), huidige rol, eerdere rol, de thema's, en of die persoon deze periode nog ruimte heeft. Wie vol zit staat er wel bij, maar is niet aan te vragen.
-3. Kiest iemand en vult het formulier in: zijn vraag (hij moet er echt iets over schrijven), zijn vakgebied, wat voor organisatie hij zoekt, eventueel een specifieke rol of plek, wat hij eruit wil halen, plus naam, mailadres en studie.
+3. Kiest iemand en vult het formulier in: zijn vraag (minstens 30 tekens, één duidelijke zin is genoeg), zijn vakgebied, wat voor organisatie hij zoekt, eventueel een specifieke rol of plek, wat hij eruit wil halen, plus naam, mailadres en studie.
 4. Past er niemand, dan vult hij het formulier **"Nobody on the list fits your question?"** in. Dat komt in het tabblad *Alumni die we nog missen*, onze wervingslijst.
 5. Per student mogen er **twee aanvragen tegelijk** openstaan. Daarna moet hij er eerst een afwachten.
 
