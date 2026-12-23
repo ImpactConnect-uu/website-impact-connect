@@ -2,7 +2,7 @@
 
 Dit document beschrijft stap voor stap wat er gebeurt bij elk van de drie diensten voor studenten. Het is bedoeld om in één keer door te lezen: wat doet de student, wat gaat vanzelf, en wat moeten wij zelf doen.
 
-**Laatst bijgewerkt:** 26 november 2026
+**Laatst bijgewerkt:** 23 december 2026
 
 **Houd dit bij.** Verandert er iets aan de werking, dan hoort die wijziging hier meteen in. Dat staat ook als afspraak in CLAUDE.md, in de repo van de website en in die van de WhatsApp-bot, zodat iedereen die met Claude Code aan een van beide werkt dit document bijwerkt in dezelfde beurt als de wijziging zelf.
 
@@ -150,3 +150,29 @@ Een student boekt zelf een gesprek, wij spreken hem, en daarna loopt de hele naz
 
 - Alles van het loket zit in formulier-backend/Loket.gs: de lijst die de site krijgt, het kiezen van de drie kandidaten, de mails, de knoppen en de navraag na drie weken.
 - De alumniverhalen: formulier-backend/Verhalen.gs (de mail, het opslaan en wat de site mag zien), verhaal.html en paths.html, met de vragen zelf in ALUMNI_VRAGEN in script.js.
+
+---
+
+## Programma's aan de site toevoegen
+
+Nieuwe programma's komen eerst als voorstel in het tabblad Exa inbox van de sheet LINKED TO WEBSITE Programmes Database. Wij kiezen welke erop mogen, en een dagelijkse taak van Claude zoekt de rest uit en zet ze op de site.
+
+### Wat wij zelf doen
+
+1. Kijk bij een voorstel of **Suggested tab** klopt. Dat bepaalt in welke categorie het programma komt; pas het zo nodig eerst aan.
+2. Zet **Keep?** op yes of no. Het maakt niet uit wie dat doet, zolang diegene de sheet mag bewerken. Yes is meteen de goedkeuring: er komt geen tweede controle voordat het programma op de site staat.
+3. Kijk af en toe in de kolom **Status**. Staat er "Even nakijken", dan is het programma niet geplaatst en staat de reden erbij. Los het op en maak de cel Status leeg, dan probeert de taak het de volgende ochtend opnieuw.
+
+### Wat er automatisch gebeurt
+
+1. **Elke ochtend rond 07:00 uur** pakt de taak alle regels met yes en een lege Status. Er is geen maximum per dag.
+2. Hij leest de website van het programma en vult omschrijving, aanmelddatum, duur, taal, niveau, locatie, kosten en thema in. Wat niet op de website staat blijft leeg, en dat staat dan in Status.
+3. Het programma komt onderaan het tabblad van zijn categorie en staat daarmee meteen op de site. Alleen de categorie Programs from other university staat op de site nog uit.
+4. In de sheet Programmes Catalogue for Matching Platform komt een regel met labels, zodat de studentengids het programma ook kent. Die haalt elk uur de nieuwste versie op. Het vinkje bij **Who can join checked** zetten wij zelf, na controle.
+5. In Status komt de datum en de plek te staan. Een programma dat al in de database staat, gestopt is of waarvan de website niet te lezen is, plaatst hij niet.
+
+### Goed om te weten
+
+1. Een yes later weghalen haalt het programma niet van de site. Verwijder dan de regel in het tabblad van de categorie en de regel in de Catalogue.
+2. Laat de kolomkoppen in de Exa inbox en de Catalogue staan zoals ze zijn. Verandert er een, dan stopt de taak.
+3. De taak heet "Impact Connect: Exa inbox naar programmadatabase" en draait in de cloud, op het Claude-account van degene die hem heeft ingesteld. Diegene kan hem op claude.ai/code/routines ook meteen laten lopen, of uitzetten. Vervalt dat account of de koppeling met Google Sheets, dan stopt de taak.

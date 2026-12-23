@@ -796,6 +796,9 @@ function programmaKeuzes() {
       if (kZin === -1) kZin = vind('description');
       const kUrl = vind('url');
       if (kNaam === -1) return null;
+      // De Exa inbox: voorstellen die jullie nog niet hebben goedgekeurd. We
+      // herkennen hem aan de kolom Keep?, want een tabblad mag hernoemd worden.
+      if (vind('keep?') !== -1) return null;
 
       const items = [];
       for (let i = 1; i < alles.length; i++) {
